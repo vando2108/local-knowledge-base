@@ -1,0 +1,13 @@
+# Obsidian local UI & workspace state (machine-specific)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+
+# Obsidian trash
+.trash/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride

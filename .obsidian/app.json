@@ -1,0 +1,11 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "relative",
+  "newFileLocation": "current",
+  "attachmentFolderPath": "./_assets",
+  "showFrontmatter": true,
+  "strictLineBreaks": false,
+  "alwaysUpdateLinks": true,
+  "readableLineLength": true,
+  "livePreview": true
+}
