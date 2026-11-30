@@ -3,7 +3,7 @@ project: lumora-dam
 type: log
 status: active
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 tags:
   - proj/lumora-dam
   - type/log
@@ -15,6 +15,10 @@ tags:
 Append-only chronological record of ingests, architectural decisions, debugging breakthroughs, session summaries, and vault lints. Add newest entries at the top under `## Entries`.
 
 ## Entries
+
+### 2026-11-30 — Draft Spec 001 (Entity Change Events & Transactional Outbox Handoff)
+- **Action**: Saved draft handoff spec covering workflow-agnostic entity change events (`before`/`after`/`changed_fields`), `outbox_events` schema, single & bulk transactional write flows, entity-loading options, and open questions for resuming next session.
+- **Notes**: [[specs/001_entity_change_events_and_outbox|001 Entity Change Events & Transactional Outbox (Draft)]].
 
 ### 2026-11-29 — ADR-008 (Foundation Database Layer)
 - **Action**: Designed and implemented the PostgreSQL foundation database layer (`src/domain/entity.rs`, `Clock`, `RepositoryError`, modular `src/db/` with hardened pool, `#[sqlx(flatten)]` row mixins, SQLSTATE mapping, transactions/retry, chunked bulk operations, keyset pagination, and automated `tests/db_contract.rs` schema contract enforcement).
