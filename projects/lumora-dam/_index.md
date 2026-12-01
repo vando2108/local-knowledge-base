@@ -3,7 +3,7 @@ project: lumora-dam
 type: moc
 status: active
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-01
 tags:
   - proj/lumora-dam
   - type/moc
@@ -45,6 +45,7 @@ tags:
 
 ### Feature Specs & Proposals
 - [[specs/001_entity_change_events_and_outbox|001 Entity Change Events & Transactional Outbox (Draft)]] — Draft handoff spec capturing workflow-agnostic change events (`before`/`after`/`changed_fields`), `outbox_events` table design, single/bulk write patterns, entity loading options, and open questions for resuming later.
+- [[specs/002_asset_entity_vertical_slice|002 Asset Entity Vertical Slice (Accepted)]] — Accepted design spec for the first vertical slice (`src/modules/assets/`): minimal `assets` schema with `SoftDelete`, `draft`/`active`/`archived` lifecycle, explicit SQL repository + targeted projections, cursor pagination/search (`pg_trgm`), and 7 REST endpoints including partial-success `bulk-delete`.
 
 ### Session Summaries (`specs/sessions/`)
 - [[specs/sessions/001_init_rust_project|001 Init Rust Project]] — Bootstrapped Rust Edition 2024 (`1.100.1`) scaffold, strict Clippy/rustfmt/justfile guardrails, and `AGENTS.md`.

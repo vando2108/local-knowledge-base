@@ -3,7 +3,7 @@ project: lumora-dam
 type: log
 status: active
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-01
 tags:
   - proj/lumora-dam
   - type/log
@@ -15,6 +15,10 @@ tags:
 Append-only chronological record of ingests, architectural decisions, debugging breakthroughs, session summaries, and vault lints. Add newest entries at the top under `## Entries`.
 
 ## Entries
+
+### 2026-12-01 — Spec 002 (Asset Entity First Vertical Slice)
+- **Action**: Completed design interview and captured the accepted implementation spec for the first `Asset` vertical slice (`src/modules/assets/`), minimal `assets` table with `SoftDelete`, `draft`/`active`/`archived` state machine, explicit SQL repository with targeted projection queries, `pg_trgm`/keyset list filtering, and REST API including partial-success `bulk-delete`.
+- **Notes**: [[specs/002_asset_entity_vertical_slice|002 Asset Entity Vertical Slice (Accepted)]].
 
 ### 2026-11-30 — Draft Spec 001 (Entity Change Events & Transactional Outbox Handoff)
 - **Action**: Saved draft handoff spec covering workflow-agnostic entity change events (`before`/`after`/`changed_fields`), `outbox_events` schema, single & bulk transactional write flows, entity-loading options, and open questions for resuming next session.
