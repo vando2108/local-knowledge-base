@@ -50,6 +50,7 @@ tags:
 
 ### Session Summaries (`specs/sessions/`)
 - [[specs/sessions/001_init_rust_project|001 Init Rust Project]] — Bootstrapped Rust Edition 2024 (`1.100.1`) scaffold, strict Clippy/rustfmt/justfile guardrails, and `AGENTS.md`.
+- [[specs/sessions/002_db_foundation_and_transactional_outbox|002 DB Foundation & Transactional Outbox Handoff]] — Merged PR #3 (ADR-008) & PR #4 (ADR-009); next up is syncing `main` and implementing `Spec 002` (`assets` vertical slice).
 
 ## LLM Wiki (`wiki/` & `raw/`)
 

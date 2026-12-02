@@ -16,6 +16,10 @@ Append-only chronological record of ingests, architectural decisions, debugging 
 
 ## Entries
 
+### 2026-12-02 — Session 002 Handoff (PRs #3 & #4 Merged)
+- **Action**: Recorded session handoff summary after merging PR #3 (ADR-008 Database Foundation Layer) and PR #4 (ADR-009 Transactional Outbox & Entity Change Events) into `main`, queuing `Spec 002` (`assets` vertical slice) as the next session's starting point.
+- **Notes**: [[specs/sessions/002_db_foundation_and_transactional_outbox|002 DB Foundation & Transactional Outbox Handoff]], [[specs/002_asset_entity_vertical_slice|Spec 002]].
+
 ### 2026-12-02 — ADR-009 (Transactional Outbox & Entity Change Events)
 - **Action**: Implemented standalone Transactional Outbox foundation on `feat/transactional-outbox` (`outbox_events` migration, `src/domain/events.rs`, `src/db/outbox.rs` with chunked `UNNEST`, lease-based `FOR UPDATE SKIP LOCKED` claiming, exponential backoff retry/dead-letter, retention purge, `OutboxWorker`, and `tests/outbox.rs`); adopted Option 1 explicit `sqlx::query_as` repositories and marked Spec 001 accepted.
 - **Notes**: [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009: Transactional Outbox & Workflow-Agnostic Entity Change Events]], [[specs/001_entity_change_events_and_outbox|Spec 001]].
