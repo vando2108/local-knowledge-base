@@ -3,7 +3,7 @@ project: lumora-dam
 type: project
 status: active
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-02
 tags:
   - proj/lumora-dam
   - type/project
@@ -37,4 +37,5 @@ tags:
 - [x] Establish observability, Scalar OpenAPI + naming enforcement, testing harness, DB migrations/domain primitives, and GitHub Actions CI/CD ([[architecture/adr/002_observability_and_http_hardening|ADR-002]]–[[architecture/adr/006_cicd_and_supply_chain|ADR-006]])
 - [x] Decide architectural style: Pragmatic Rust DDD + Ports & Adapters ([[architecture/adr/007_pragmatic_ddd_architecture|ADR-007]])
 - [x] Design and implement foundation database layer, bulk persistence helpers, and schema contract tests ([[architecture/adr/008_database_foundation_layer|ADR-008]])
+- [x] Implement standalone Transactional Outbox & workflow-agnostic entity change events foundation ([[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009]])
 - [ ] Design initial DAM domain model and first vertical slice (`assets`)

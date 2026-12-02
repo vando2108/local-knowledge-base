@@ -3,7 +3,7 @@ project: lumora-dam
 type: moc
 status: active
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - proj/lumora-dam
   - type/moc
@@ -32,6 +32,7 @@ tags:
 - [[architecture/adr/006_cicd_and_supply_chain|ADR-006: CI/CD Pipeline, Supply-Chain Auditing & Container Packaging]] — Accepted; GitHub Actions CI (`nextest`, Postgres/MinIO services, `cargo-deny`, `cargo-chef` Docker build) and Dependabot.
 - [[architecture/adr/007_pragmatic_ddd_architecture|ADR-007: Pragmatic Rust DDD & Ports-and-Adapters Architecture]] — Accepted; vertical domain modules (`http`/`infra` → `application` → `domain`), rich value objects/aggregates, explicit repository ports, and separate HTTP DTOs.
 - [[architecture/adr/008_database_foundation_layer|ADR-008: Foundation Database Layer, Entity Schema Contract & Bulk Persistence]] — Accepted; `(id, created_at, updated_at)` primary entity contract + opt-in `deleted_at`/`version`, `src/db/` hardened pool/tx/batch/error/pagination modules, `Clock`/`RepositoryError`, and `tests/db_contract.rs` `pg_catalog` enforcement.
+- [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009: Transactional Outbox & Workflow-Agnostic Entity Change Events]] — Accepted; `outbox_events` migration, `NewEntityChangeEvent`/`OutboxEventHandler` domain primitives, chunked `UNNEST` enqueue, lease-based `FOR UPDATE SKIP LOCKED` `OutboxWorker`, and Option 1 explicit `sqlx::query_as` repositories.
 
 ## Debugging & Runbooks (`debugging/`)
 
@@ -44,7 +45,7 @@ tags:
 ## Specs & Sessions (`specs/`)
 
 ### Feature Specs & Proposals
-- [[specs/001_entity_change_events_and_outbox|001 Entity Change Events & Transactional Outbox (Draft)]] — Draft handoff spec capturing workflow-agnostic change events (`before`/`after`/`changed_fields`), `outbox_events` table design, single/bulk write patterns, entity loading options, and open questions for resuming later.
+- [[specs/001_entity_change_events_and_outbox|001 Entity Change Events & Transactional Outbox]] — Accepted & implemented in [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009]]; workflow-agnostic change events (`before`/`after`/`changed_fields`), `outbox_events` schema, single/bulk write patterns, and Option 1 explicit repositories.
 - [[specs/002_asset_entity_vertical_slice|002 Asset Entity Vertical Slice (Accepted)]] — Accepted design spec for the first vertical slice (`src/modules/assets/`): minimal `assets` schema with `SoftDelete`, `draft`/`active`/`archived` lifecycle, explicit SQL repository + targeted projections, cursor pagination/search (`pg_trgm`), and 7 REST endpoints including partial-success `bulk-delete`.
 
 ### Session Summaries (`specs/sessions/`)

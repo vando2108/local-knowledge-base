@@ -1,13 +1,13 @@
 ---
 project: lumora-dam
 type: spec
-status: draft
+status: accepted
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-02
 tags:
   - proj/lumora-dam
   - type/spec
-  - status/draft
+  - status/accepted
 aliases:
   - Entity Change Events Draft
   - Transactional Outbox Draft

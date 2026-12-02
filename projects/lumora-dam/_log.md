@@ -3,7 +3,7 @@ project: lumora-dam
 type: log
 status: active
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-02
 tags:
   - proj/lumora-dam
   - type/log
@@ -15,6 +15,10 @@ tags:
 Append-only chronological record of ingests, architectural decisions, debugging breakthroughs, session summaries, and vault lints. Add newest entries at the top under `## Entries`.
 
 ## Entries
+
+### 2026-12-02 — ADR-009 (Transactional Outbox & Entity Change Events)
+- **Action**: Implemented standalone Transactional Outbox foundation on `feat/transactional-outbox` (`outbox_events` migration, `src/domain/events.rs`, `src/db/outbox.rs` with chunked `UNNEST`, lease-based `FOR UPDATE SKIP LOCKED` claiming, exponential backoff retry/dead-letter, retention purge, `OutboxWorker`, and `tests/outbox.rs`); adopted Option 1 explicit `sqlx::query_as` repositories and marked Spec 001 accepted.
+- **Notes**: [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009: Transactional Outbox & Workflow-Agnostic Entity Change Events]], [[specs/001_entity_change_events_and_outbox|Spec 001]].
 
 ### 2026-12-01 — Spec 002 (Asset Entity First Vertical Slice)
 - **Action**: Completed design interview and captured the accepted implementation spec for the first `Asset` vertical slice (`src/modules/assets/`), minimal `assets` table with `SoftDelete`, `draft`/`active`/`archived` state machine, explicit SQL repository with targeted projection queries, `pg_trgm`/keyset list filtering, and REST API including partial-success `bulk-delete`.
