@@ -3,7 +3,7 @@ project: shared
 type: moc
 status: active
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-03
 tags:
   - shared
   - type/moc
@@ -27,7 +27,7 @@ Reusable architectural, testing, and engineering patterns.
 
 Setup guides, CLI tips, and workflows used across projects.
 
-- *(None yet)*
+- [[tools/antigravity-default-dark|Antigravity Default Dark in Pi, Ghostty, and Neovim]] — Matching palette, config paths, and reload steps; explains why Pi inherits the terminal background.
 
 ## Snippets (`shared/snippets/`)
 

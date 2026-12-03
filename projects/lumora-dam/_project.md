@@ -3,7 +3,7 @@ project: lumora-dam
 type: project
 status: active
 created: 2026-11-28
-updated: 2026-12-02
+updated: 2026-12-03
 tags:
   - proj/lumora-dam
   - type/project
@@ -18,8 +18,8 @@ tags:
 
 - **Slug**: `lumora-dam`
 - **Local Repo Path(s)**: `/Users/kdimo2108/Workspace/PersonalProjects/lumora-dam`
-- **Primary Stack**: Rust (Edition 2024, MSRV `1.100.1`), `axum`, `tokio`, `tower-http`, PostgreSQL (`sqlx`), S3-compatible (`aws-sdk-s3`), `tracing`, `just`
-- **Key Entry Points**: `src/main.rs`, `src/lib.rs`, `justfile`, `AGENTS.md`
+- **Primary Stack**: Rust (Edition 2024, MSRV `1.100.0`), `axum`, `tokio`, `tower-http`, PostgreSQL (`sqlx`), S3-compatible (`aws-sdk-s3`), `tracing`, `just`
+- **Key Entry Points**: `Cargo.toml`, `bins/api/src/main.rs`, `justfile`, `AGENTS.md`
 - **Index**: [[_index|Project Index]]
 - **Activity Log**: [[_log|Activity Log]]
 
@@ -38,4 +38,6 @@ tags:
 - [x] Decide architectural style: Pragmatic Rust DDD + Ports & Adapters ([[architecture/adr/007_pragmatic_ddd_architecture|ADR-007]])
 - [x] Design and implement foundation database layer, bulk persistence helpers, and schema contract tests ([[architecture/adr/008_database_foundation_layer|ADR-008]])
 - [x] Implement standalone Transactional Outbox & workflow-agnostic entity change events foundation ([[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009]])
-- [ ] Design initial DAM domain model and first vertical slice (`assets`)
+- [x] Implement first DAM vertical slice (`assets`) with nullable outbox `entity_version` ([[specs/002_asset_entity_vertical_slice|Spec 002]])
+- [x] Migrate to Multi-Crate Hexagonal Cargo Workspace ([[architecture/adr/010_multi_crate_hexagonal_workspace|ADR-010]])
+- [ ] Design next vertical slices (`folders`, `worker` / Workflow Engine)

@@ -3,7 +3,7 @@ project: lumora-dam
 type: log
 status: active
 created: 2026-11-28
-updated: 2026-12-02
+updated: 2026-12-03
 tags:
   - proj/lumora-dam
   - type/log
@@ -15,6 +15,26 @@ tags:
 Append-only chronological record of ingests, architectural decisions, debugging breakthroughs, session summaries, and vault lints. Add newest entries at the top under `## Entries`.
 
 ## Entries
+
+### 2026-12-03 — Healthcare OCR Model Evaluation & Local Benchmark (`wiki/001`)
+- **Action**: Benchmarked 5 lightweight OCR models locally against a real watermarked bilingual Vietnamese/English biochemistry lab report (21 test rows; patient PII redacted in vault note). `GLM-OCR` (0.9B) scored 21/21 lab values + exact 5-col HTML table structure (~60s eval); `RapidOCR` (`PP-OCRv6` ONNX) scored 21/21 values in 3.4s CPU with confidence scores but weak Vietnamese diacritics; `Tesseract 5` dropped decimals on 10/21 values; `IBM Granite-Docling` returned 0/21 rows on the watermarked page; `Gemma 3 4B` hallucinated fake tests (2/21). Documented sidecar/hexagonal worker integration implications and queued `PaddleOCR-VL` / `VietOCR` follow-up tests.
+- **Notes**: [[wiki/001_healthcare_ocr_model_evaluation|001 Healthcare Report OCR Model Evaluation]], [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009]], [[architecture/adr/010_multi_crate_hexagonal_workspace|ADR-010]].
+
+### 2026-12-03 — PR #5 Merged to `main` (`324ae65`) & Session 003 Handoff
+- **Action**: Resolved 4 P2 review findings (schema-aware `/ready` migration check in `PostgresDatabase::check_health`, `U+0000` validation in `AssetTitle`/`AssetDescription`/`SearchQuery`, preserved `413`/`415` rejection statuses in HTTP extractors, and explicit `application/problem+json` in OpenAPI handlers + contract test), enforced strict parameterized-query guardrail in `AGENTS.md`, verified `just ci` (57 passed) + `just test-integration` (15 passed), merged PR #5 into `main`, and synced local `main` to `324ae65`.
+- **Notes**: [[specs/sessions/003_assets_slice_and_workspace_migration|Session 003 Handoff]], [[architecture/001_codebase_map|001 Codebase Map]], [[architecture/adr/010_multi_crate_hexagonal_workspace|ADR-010]], [[specs/002_asset_entity_vertical_slice|Spec 002]].
+
+### 2026-12-03 — `atom/` Layout Refactor, Runtime Config, `AGENTS.md` & KB Documentation Sync
+- **Action**: Standardized shared primitive folders to `atom/` across `domain`, `postgres`, and `http-api`; split `postgres` (`atom/`, `outbox/`, `assets/`), `http-api` (`atom/`, `assets/`), and `application` (`assets/`); refactored `crates/runtime/src/config.rs` (`env_vars`, `defaults`, per-section `from_env()`); fixed `deny.toml` (`allow-wildcard-paths = true`); updated repo `AGENTS.md`, `Spec 002`, `ADR-010`, `_project.md`, and `_index.md`; added `001_codebase_map.md` and `Session 003`.
+- **Notes**: [[architecture/001_codebase_map|001 Codebase Map]], [[architecture/adr/010_multi_crate_hexagonal_workspace|ADR-010]], [[specs/002_asset_entity_vertical_slice|Spec 002]], [[specs/sessions/003_assets_slice_and_workspace_migration|Session 003]].
+
+### 2026-12-02 — ADR-010 (Multi-Crate Hexagonal Cargo Workspace) & Spec 002 Implemented
+- **Action**: Implemented `Spec 002` (`assets` vertical slice + nullable `outbox_events.entity_version`, PR #5), split `assets` domain into submodules, and migrated the repository to a 7-crate Hexagonal Cargo Workspace (`crates/{domain,application,runtime,postgres,storage,http-api}` + `bins/api`) verified with `just ci` (55 passed) and `just test-integration` (13 passed).
+- **Notes**: [[architecture/adr/010_multi_crate_hexagonal_workspace|ADR-010: Multi-Crate Hexagonal Cargo Workspace]], [[specs/002_asset_entity_vertical_slice|Spec 002]].
+
+### 2026-12-02 — Spec 002 Updated (Option 2a: Transactional Outbox Without `version`)
+- **Action**: Aligned `Spec 002` with merged `ADR-009` DB/outbox abstractions: kept `version` off `assets`, chose Option 2a (additive migration making `outbox_events.entity_version` nullable `Option<EntityVersion>`), added `SELECT ... FOR UPDATE` inside `in_transaction` with atomic `outbox::enqueue`/`enqueue_batch`, `EventContext` (`x-request-id`), no-op `PATCH` skipping, `LIKE`/`ILIKE` wildcard escaping, and shared RFC 9457 extractors (`ApiJson`/`ApiPath`/`ApiQuery`).
+- **Notes**: [[specs/002_asset_entity_vertical_slice|Spec 002]], [[architecture/adr/009_transactional_outbox_and_entity_change_events|ADR-009]].
 
 ### 2026-12-02 — Session 002 Handoff (PRs #3 & #4 Merged)
 - **Action**: Recorded session handoff summary after merging PR #3 (ADR-008 Database Foundation Layer) and PR #4 (ADR-009 Transactional Outbox & Entity Change Events) into `main`, queuing `Spec 002` (`assets` vertical slice) as the next session's starting point.
